@@ -49,7 +49,7 @@ export default function QuotePopup() {
       {state.kind === 'done' ? (
         <div className="qbody" role="status">
           <p>Thank you, {state.name.split(' ')[0]}. We will call you on {state.phone} within one working day.</p>
-          <button type="button" className="button mt-6 w-full" onClick={close}>Close</button>
+          <button type="button" className="submit mt-6 w-full" onClick={close}>Close</button>
         </div>
       ) : (
         <form className="qbody quote" onSubmit={submit}>
@@ -69,7 +69,7 @@ export default function QuotePopup() {
           <label className="field">Your name<input name="name" required autoComplete="name" minLength={2} /></label>
           <label className="field">Mobile number<input name="phone" required type="tel" autoComplete="tel" inputMode="tel" pattern="[0-9+ \(\)\-]{10,16}" /></label>
           {state.kind === 'error' && <p className="status wide text-[#c9420f]" role="alert">{state.msg}</p>}
-          <button className="button wide w-full" disabled={state.kind === 'sending'}>{state.kind === 'sending' ? 'Sending…' : 'Get my quote'}</button>
+          <button className="submit" disabled={state.kind === 'sending'}>{state.kind === 'sending' ? 'Sending…' : 'Get my quote'}</button>
           <p className="wide text-center text-[13px] text-quiet">We use your number only to reply to you.</p>
         </form>
       )}

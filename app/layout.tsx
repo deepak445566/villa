@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: 'Flats, villas, plots, offices and shops to buy or rent, with every title checked. We also design and build villas on your plot.',
 };
 
-export const viewport: Viewport = { themeColor: '#0b241f', viewportFit: 'cover' };
+export const viewport: Viewport = { themeColor: '#ffffff', viewportFit: 'cover' };
 
 const columns: [string, [string, string][]][] = [
   ['Property', [['Flats to buy', '/#properties'], ['Homes to rent', '/#properties'], ['Plots', '/#site-plan'], ['Offices and shops', '/#properties']]],
@@ -24,17 +24,17 @@ const columns: [string, [string, string][]][] = [
 ];
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  for (const font of ['anybody', 'instrument-sans']) preload(`/fonts/${font}.woff2`, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
+  for (const font of ['bricolage-grotesque', 'figtree']) preload(`/fonts/${font}.woff2`, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
   return (
     <html lang="en-IN">
-      <body>
+      <body suppressHydrationWarning>
         <a href="#main" className="skip">Skip to content</a>
         <Header />
         <main id="main">{children}</main>
         <footer>
           <div className="foot">
             <div className="foot-brand">
-              <strong className="flex items-center gap-2.5"><Logo />{site.name}</strong>
+              <Logo />
               <address>
                 <a href={tel}>{site.phone}</a>
                 <a href={`mailto:${site.email}`}>{site.email}</a>

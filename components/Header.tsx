@@ -8,6 +8,19 @@ import Icon, { Logo, type IconName } from './Icons';
 export default function Header() {
   const [open, setOpen] = useState(false);
   const bar = useRef<HTMLElement>(null);
+  // Over the opening video the bar floats as a rounded strip; once the video has scrolled away it becomes a full-width bar.
+  // Pages without the video start with the full bar.
+  const home = usePathname() === '/';
+  const [full, setFull] = useState(!home);
+  useEffect(() => {
+    const hero = document.querySelector<HTMLElement>('.hero');
+    if (!hero) { setFull(true); return; }
+    const onScroll = () => setFull(hero.getBoundingClientRect().bottom <= (bar.current?.offsetHeight ?? 62) + 14);
+    onScroll();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); };
+  }, [home]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
     const onDown = (e: PointerEvent) => { if (!bar.current?.contains(e.target as Node)) setOpen(false); };
@@ -17,16 +30,16 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="top" ref={bar}>
-      <Link href="/" className="brand" onClick={() => setOpen(false)}><Logo />{site.name}</Link>
+    <header className="top" ref={bar} data-full={full || undefined}>
+      <Link href="/" className="brand" aria-label={`${site.name}, home`} onClick={() => setOpen(false)}><Logo /></Link>
       <button type="button" className="burger" aria-expanded={open} aria-controls="menu" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}><span /><span /><span /></button>
       <div id="menu" className={`menu${open ? ' open' : ''}`}>
         <nav aria-label="Main">
           {nav.map(([label, href]) => <Link key={label} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
         </nav>
         <div className="actions">
-          <a href={tel} className="pill outline"><Icon name="phone" size={18} weight={4} />{site.phone}</a>
-          <Link href="/#contact" className="pill" onClick={() => setOpen(false)}>Book a visit</Link>
+          <a href={tel} className="tel"><Icon name="phone" size={17} weight={4} />{site.phone}</a>
+          <Link href="/#contact" className="button" onClick={() => setOpen(false)}>Book a visit</Link>
         </div>
       </div>
     </header>

@@ -1,6 +1,6 @@
 import type { SVGProps } from 'react';
 
-// Line icons on a 60 by 60 grid (same style as bim-site).
+// Line icons on a 60 by 60 grid.
 const shapes = {
   home: 'M5 28 30 7l25 21M12 23v30h36V23M24 53V36h12v17',
   key: 'M22 8a14 14 0 1 1 0 28 14 14 0 0 1 0-28ZM17 18a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM32 32l22 22M44 44l-6 6M50 50l-5 5',
@@ -40,13 +40,8 @@ export function Arrow() {
   return <svg className="go" width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1.500 9h22M16.500 2l7 7-7 7" /></svg>;
 }
 
+/** The brand mark, taken from aayushmanbhava.com (transparent PNG, trimmed). */
 export function Logo() {
-  return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" width="28" height="28">
-      <path d="M16 3 28 9.500V22.500L16 29 4 22.500V9.500Z" fill="#10312b" />
-      <path d="M16 3 28 9.500 16 16 4 9.500Z" fill="#ffc23d" />
-      <path d="M16 16 28 9.500V22.500L16 29Z" fill="#ff5b1f" />
-      <path d="M9 21v-5l4-2.5 4 2.5v5" fill="none" stroke="#fff" strokeWidth="1.6" />
-    </svg>
-  );
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className="logo" src="/brand/logo.png" alt="Aayushman Bhava, Green & Green" width={381} height={96} />;
 }

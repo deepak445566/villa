@@ -3,21 +3,21 @@ import { useEffect, useState, type CSSProperties, type FormEvent } from 'react';
 import { places, steps } from '@/lib/content';
 import { villas } from '@/lib/villas';
 import { inr, short } from '@/lib/format';
-import Icon, { type IconName } from './Icons';
 import PropertyArt from './PropertyArt';
 import { useInView } from './useInView';
 
-/** Six steps as a staircase; a ball climbs it (as on bim-site). */
+/** Six steps on one ruled line; the green rule draws in step by step. */
 export function Steps() {
-  const [ref, seen] = useInView<HTMLOListElement>('0px 0px -25% 0px');
+  const [ref, seen] = useInView<HTMLOListElement>('0px 0px -20% 0px');
   return (
-    <ol ref={ref} className="works" data-on={seen || undefined}>
+    <ol ref={ref} className="steps" data-on={seen || undefined}>
       {steps.map((s, i) => (
         <li key={s.id} id={s.id} style={{ '--i': i } as CSSProperties}>
-          <div><Icon name={s.icon as IconName} weight={4} /><h3>{s.title}</h3><p>{s.text}</p></div>
+          <span className="no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
         </li>
       ))}
-      <li className="climber" aria-hidden="true" />
     </ol>
   );
 }
@@ -46,12 +46,12 @@ export function Worth() {
   };
 
   return (
-    <div className="grid overflow-hidden rounded-[30px] bg-white ring-1 ring-line lg:grid-cols-[1fr_1.1fr]">
-      <div className="relative min-h-[220px] bg-paper sm:min-h-[300px]">
-        <div key={t.kind} className="worth-art absolute inset-0 p-5 sm:p-8"><PropertyArt kind={t.kind} seed={3} label={`Drawing of a ${t.label.toLowerCase()}`} /></div>
-        <p className="absolute top-5 left-5 rounded-full bg-white px-4 py-1.5 text-[14px] font-semibold text-ink">{t.label} in {place}</p>
+    <div className="grid overflow-hidden rounded-[var(--r)] border border-line bg-white lg:grid-cols-[1fr_1.1fr]">
+      <div className="relative min-h-[220px] bg-pale sm:min-h-[320px]">
+        <div key={t.kind} className="worth-art absolute inset-0 p-6 sm:p-10"><PropertyArt kind={t.kind} seed={3} label={`Drawing of a ${t.label.toLowerCase()}`} /></div>
+        <p className="absolute top-4 left-4 rounded-[4px] bg-white px-3 py-1.5 text-[13.5px] font-semibold text-ink">{t.label} in {place}</p>
       </div>
-      <div className="grid content-start gap-6 p-6 md:p-9">
+      <div className="grid content-start gap-6 p-6 md:p-10">
         <div className="seg justify-self-start" aria-label="Property type">
           {kinds.map((x, n) => <button key={x.kind} aria-pressed={k === n} onClick={() => { setK(n); setSize(x.start); }}>{x.label}</button>)}
         </div>
@@ -67,13 +67,13 @@ export function Worth() {
           <span className="flex justify-between font-semibold">Size<output className="tabular-nums">{size.toLocaleString('en-IN')} {t.unit}</output></span>
           <input type="range" min={t.min} max={t.max} step={land ? 10 : 50} value={size} onChange={(e) => setSize(+e.target.value)} />
         </label>
-        <div className="rounded-[22px] bg-ink p-6 text-white">
-          <p className="text-[15px] text-[#b9cfc5]">Likely selling price</p>
-          <p className="mt-1 font-display text-[clamp(30px,3.4vw,46px)] leading-tight font-bold tracking-[-0.02em] text-white tabular-nums max-sm:text-[clamp(21px,6.2vw,30px)]">{short(low)} – {short(high)}</p>
-          <div className="relative mt-5 h-2 rounded-full bg-white/15" aria-hidden="true">
-            <i className="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-ink bg-sun transition-[left] duration-500" style={{ left: `${pos}%` }} />
+        <div className="rounded-[8px] bg-ink p-6 text-paper">
+          <p className="text-[14px] text-mute">Likely selling price</p>
+          <p className="mt-1 font-display text-[clamp(30px,3.3vw,44px)] leading-tight font-[650] tracking-[-0.035em] text-paper max-sm:text-[clamp(22px,6.6vw,30px)]">{short(low)} – {short(high)}</p>
+          <div className="relative mt-5 h-[3px] bg-white/20" aria-hidden="true">
+            <i className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-ink bg-leaf transition-[left] duration-500" style={{ left: `${pos}%` }} />
           </div>
-          <p className="mt-2 flex justify-between text-[13px] text-[#b9cfc5]"><span>Lowest-priced area we cover</span><span>Highest</span></p>
+          <p className="mt-3 flex justify-between text-[13px] text-mute"><span>Lowest-priced area we cover</span><span>Highest</span></p>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3 max-sm:flex-col max-sm:text-center">
           <button className="button max-sm:w-full" onClick={ask}>Get an exact price</button>
@@ -93,36 +93,36 @@ export function Emi() {
   const emi = (loan * r * (1 + r) ** n) / ((1 + r) ** n - 1);
   const interest = emi * n - loan;
   const field = (label: string, value: number, set: (n: number) => void, min: number, max: number, step: number, show: string) => (
-    <label className="grid gap-2">
-      <span className="flex justify-between text-[15px] text-[#b9cfc5]">{label}<output className="font-semibold text-white tabular-nums">{show}</output></span>
+    <label className="grid gap-2 border-b border-white/10 pb-5 last:border-0 last:pb-0">
+      <span className="flex items-baseline justify-between text-[15px] text-mute">{label}<output className="font-display text-[22px] font-[600] tracking-[-0.02em] text-paper">{show}</output></span>
       <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)} />
     </label>
   );
   return (
-    <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
-      <div className="grid content-start gap-6">
-        <div className="flex flex-wrap gap-2 max-lg:justify-center">
+    <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+      <div className="grid content-start gap-7">
+        <div className="chips flex-wrap max-lg:justify-center">
           {[['2 BHK flat', 7500000], ['3 BHK flat', 14500000], ...villas.map((v) => [`Villa ${v.code}`, v.price] as const)].map(([l, v]) => (
-            <button key={l} aria-pressed={price === v} onClick={() => setPrice(+v)} className="h-10 rounded-full px-4 text-[14px] font-semibold shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.4)] aria-pressed:bg-signal aria-pressed:text-deep aria-pressed:shadow-none">{l}</button>
+            <button key={l} aria-pressed={price === v} onClick={() => setPrice(+v)}>{l}</button>
           ))}
         </div>
-        <div className="grid gap-6 max-lg:rounded-[24px] max-lg:bg-white/[0.06] max-lg:p-5">
+        <div className="grid gap-5">
           {field('Property price', price, setPrice, 2000000, 60000000, 100000, short(price))}
           {field('Down payment', down, setDown, 10, 60, 1, `${down}% · ${short(price * down / 100)}`)}
           {field('Interest rate', rate, setRate, 7, 11, 0.05, `${rate.toFixed(2)}%`)}
           {field('Loan tenure', years, setYears, 5, 30, 1, `${years} years`)}
         </div>
       </div>
-      <div className="rounded-[30px] bg-white p-6 text-ink md:p-9">
+      <div className="self-start rounded-[var(--r)] bg-paper p-6 text-ink md:p-10">
         <p className="text-[15px] font-semibold text-quiet">Your monthly EMI</p>
-        <p className="font-display text-[clamp(38px,5vw,64px)] leading-tight font-bold tracking-[-0.03em] text-ink tabular-nums">{inr(emi)}</p>
-        <div className="mt-5 flex h-3 overflow-hidden rounded-full bg-sun" aria-hidden="true"><i className="block h-full bg-leaf transition-[width] duration-300" style={{ width: `${(loan / (loan + interest)) * 100}%` }} /></div>
-        <dl className="mt-5 text-[15px]">
-          {[['Loan amount', loan, 'bg-leaf'], ['Total interest', interest, 'bg-sun'], ['Total paid to the bank', loan + interest, '']].map(([k, v, c]) => (
-            <div key={k as string} className="flex justify-between border-t border-line py-3"><dt className="flex items-center gap-2 text-quiet">{c && <b className={`h-2.5 w-2.5 rounded-full ${c}`} />}{k}</dt><dd className="font-semibold tabular-nums">{inr(v as number)}</dd></div>
+        <p className="mt-1 font-display text-[clamp(44px,5.4vw,72px)] leading-none font-[650] tracking-[-0.045em] text-ink">{inr(emi)}</p>
+        <div className="mt-7 flex h-2 overflow-hidden rounded-[2px] bg-saffron" aria-hidden="true"><i className="block h-full bg-moss transition-[width] duration-300" style={{ width: `${(loan / (loan + interest)) * 100}%` }} /></div>
+        <dl className="mt-6 text-[15px]">
+          {[['Loan amount', loan, 'bg-moss'], ['Total interest', interest, 'bg-saffron'], ['Total paid to the bank', loan + interest, '']].map(([k, v, c]) => (
+            <div key={k as string} className="flex justify-between border-t border-line py-3.5"><dt className="flex items-center gap-2.5 text-quiet">{c && <b className={`h-2.5 w-2.5 rounded-[2px] ${c}`} />}{k}</dt><dd className="font-semibold tabular-nums">{inr(v as number)}</dd></div>
           ))}
         </dl>
-        <p className="mt-2 text-[14px]">A rough guide. We get exact offers from four or more banks for you.</p>
+        <p className="mt-3 text-[14px]">A rough guide. We get exact offers from four or more banks for you.</p>
       </div>
     </div>
   );
@@ -157,9 +157,9 @@ export function Enquiry({ about = '' }: { about?: string }) {
   if (state.kind === 'done') {
     return (
       <div className="form-card" role="status">
-        <h3 className="text-[28px]">Thank you, {state.name.split(' ')[0]}.</h3>
+        <h3 className="text-[30px]">Thank you, {state.name.split(' ')[0]}.</h3>
         <p className="mt-3">We will call you on {state.phone} within one working day.</p>
-        <button className="button mt-6" onClick={() => setState({ kind: 'idle' })}>Send another</button>
+        <button className="button dark mt-6" onClick={() => setState({ kind: 'idle' })}>Send another</button>
       </div>
     );
   }
@@ -173,7 +173,7 @@ export function Enquiry({ about = '' }: { about?: string }) {
       </fieldset>
       <label className="field">Your name<input name="name" required autoComplete="name" minLength={2} /></label>
       <label className="field">Mobile number<input name="phone" required type="tel" autoComplete="tel" inputMode="tel" pattern="[0-9+ \(\)\-]{10,16}" /></label>
-      <label className="field">Email <small>(optional)</small><input name="email" type="email" autoComplete="email" /></label>
+      <label className="field"><span>Email <small>(optional)</small></span><input name="email" type="email" autoComplete="email" /></label>
       <label className="field">Budget
         <select name="budget" defaultValue="">
           <option value="">Not sure yet</option><option>Under ₹50 lakh</option><option>₹50 lakh to ₹1 Cr</option><option>₹1 to 2 Cr</option><option>₹2 to 4 Cr</option><option>Above ₹4 Cr</option>

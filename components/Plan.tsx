@@ -72,7 +72,7 @@ export function PlanDrawing({ v, floor, active, setActive }: { v: Villa; floor: 
   return (
     <svg className="plan" viewBox={`${-PAD} ${-PAD} ${W} ${H}`} role="img" aria-label={`${floor.name} plan of Villa ${v.code}`}>
       <defs>
-        <pattern id={`hatch-${v.code}`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#c9c0ae" strokeWidth="1" /></pattern>
+        <pattern id={`hatch-${v.code}`} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#c3ccbd" strokeWidth="1" /></pattern>
       </defs>
       {floor.rooms.map((r, n) => (
         <rect key={n} className={`room k-${r.kind}${r.open ? ' open' : ''}${active === n ? ' on' : ''}`} x={r.x * U} y={r.y * U} width={r.w * U} height={r.h * U}

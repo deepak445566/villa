@@ -27,7 +27,7 @@ function note(t: number) {
   return 'Low western sun lands on the teak screens and fins, not on bedroom glass.';
 }
 
-const fills: Record<string, string> = { plaster: '#ffffff', stone: 'STONE', teak: '#9a7352', dark: '#1b4a40', grey: '#d6e4dc' };
+const fills: Record<string, string> = { plaster: '#fffffd', stone: 'STONE', teak: '#9a6f4a', dark: '#223d2b', grey: '#e2e6dd' };
 
 export default function Elevation({ v, live = false, compact = false }: { v: Villa; live?: boolean; compact?: boolean }) {
   const [ref, seen] = useInView<HTMLDivElement>();
@@ -58,7 +58,7 @@ export default function Elevation({ v, live = false, compact = false }: { v: Vil
   const W = (v.width + ml + mr) * S, H = (top + below) * S, G = top * S;
   const X = (x: number) => (ml + x) * S, Y = (y: number) => G - y * S;
   const sun = sunAt(t);
-  const sky = live ? mix(mix('#ffd9b0', '#e3efe8', clamp(sun.alt / 28)), '#10312b', sun.dark) : 'none';
+  const sky = live ? mix(mix('#f9dcb8', '#cfe9f9', clamp(sun.alt / 28)), '#15291c', sun.dark) : 'none';
 
   let i = 0;
   const ln = (d: string, extra?: CSSProperties) => <path key={'l' + i} className="ln" pathLength={1} d={d} style={{ '--i': i++, ...extra } as CSSProperties} />;
@@ -84,65 +84,65 @@ export default function Elevation({ v, live = false, compact = false }: { v: Vil
       case 'col': {
         const d = box(X(p.x - 0.15), Y(p.y1), 0.3 * S, (p.y1 - p.y0) * S);
         clip.push(<path key={k} d={d} />);
-        surface.push(<path key={k} className="fl" d={d} fill="#f3f6f4" />, ln(d));
+        surface.push(<path key={k} className="fl" d={d} fill="#f1f3ee" />, ln(d));
         break;
       }
       case 'door': {
         const d = box(X(p.x), Y(p.y1), p.w * S, (p.y1 - p.y0) * S);
-        surface.push(<path key={k} className="fl" d={d} fill="#10312b" />, ln(d), <path key={k + 'g'} className="fl dt" stroke="#2a5a50" d={Array.from({ length: Math.floor(p.w / 0.12) }, (_, j) => `M${X(p.x + 0.06 + j * 0.12)} ${Y(p.y1) + 4}V${Y(p.y0) - 2}`).join('')} />, <circle key={k + 'h'} className="fl" cx={X(p.x + p.w - 0.14)} cy={Y(1.5)} r={2} fill="#ffc23d" />);
+        surface.push(<path key={k} className="fl" d={d} fill="#15291c" />, ln(d), <path key={k + 'g'} className="fl dt" stroke="#2e4636" d={Array.from({ length: Math.floor(p.w / 0.12) }, (_, j) => `M${X(p.x + 0.06 + j * 0.12)} ${Y(p.y1) + 4}V${Y(p.y0) - 2}`).join('')} />, <circle key={k + 'h'} className="fl" cx={X(p.x + p.w - 0.14)} cy={Y(1.5)} r={2} fill="#f0b85a" />);
         break;
       }
       case 'glass': {
         const n = p.n ?? 1, d = box(X(p.x), Y(p.y1), p.w * S, (p.y1 - p.y0) * S);
         const mull = Array.from({ length: n - 1 }, (_, j) => `M${X(p.x + (p.w / n) * (j + 1))} ${Y(p.y1)}V${Y(p.y0)}`).join('');
         surface.push(
-          <path key={k} className="fl" d={d} fill="#8fc2c4" />,
-          <path key={k + 'r'} className="fl" d={`M${X(p.x)} ${Y(p.y0 + (p.y1 - p.y0) * 0.35)}L${X(p.x + p.w * 0.45)} ${Y(p.y1)}H${X(p.x + p.w * 0.7)}L${X(p.x)} ${Y(p.y0)}Z`} fill="#e0f0ee" opacity={0.6} />,
-          ln(d), mull && <path key={k + 'm'} className="fl dt" d={mull} stroke="#10312b" strokeWidth={2} />,
+          <path key={k} className="fl" d={d} fill="#a7d3cc" />,
+          <path key={k + 'r'} className="fl" d={`M${X(p.x)} ${Y(p.y0 + (p.y1 - p.y0) * 0.35)}L${X(p.x + p.w * 0.45)} ${Y(p.y1)}H${X(p.x + p.w * 0.7)}L${X(p.x)} ${Y(p.y0)}Z`} fill="#eceee8" opacity={0.6} />,
+          ln(d), mull && <path key={k + 'm'} className="fl dt" d={mull} stroke="#15291c" strokeWidth={2} />,
         );
         glow.push(<path key={k} d={d} />);
         break;
       }
       case 'louvre': {
         const bars = Array.from({ length: Math.floor(p.w / 0.17) }, (_, j) => box(X(p.x + 0.05 + j * 0.17), Y(p.y1), 0.07 * S, (p.y1 - p.y0) * S)).join('');
-        surface.push(<path key={k} className="fl" d={bars} fill="#9a7352" stroke="#5e4330" strokeWidth={0.6} />, ln(box(X(p.x), Y(p.y1), p.w * S, (p.y1 - p.y0) * S)));
+        surface.push(<path key={k} className="fl" d={bars} fill="#9a6f4a" stroke="#5e4330" strokeWidth={0.6} />, ln(box(X(p.x), Y(p.y1), p.w * S, (p.y1 - p.y0) * S)));
         break;
       }
       case 'fins': {
         const gap = p.w / (p.n - 1);
         for (let j = 0; j < p.n; j++) {
           const d = box(X(p.x + j * gap - 0.08), Y(p.y1), 0.16 * S, (p.y1 - p.y0) * S);
-          surface.push(<path key={k + j} className="fl" d={d} fill="#ffffff" />, ln(d));
+          surface.push(<path key={k + j} className="fl" d={d} fill="#fffffd" />, ln(d));
         }
         break;
       }
       case 'slab': {
         const th = p.t ?? 0.3, d = box(X(p.x), Y(p.y + th), p.w * S, th * S);
-        edge.push(<path key={k} className="fl" d={d} fill="#f3f6f4" />, ln(d));
+        edge.push(<path key={k} className="fl" d={d} fill="#f1f3ee" />, ln(d));
         if (p.d) cast([[p.x, p.y], [p.x + p.w, p.y]], p.d, k);
         break;
       }
       case 'rail': {
         const d = box(X(p.x), Y(p.y + 1), p.w * S, S);
-        edge.push(<path key={k} className="fl" d={d} fill="#bfe0d6" opacity={0.4} />, ln(`M${X(p.x)} ${Y(p.y + 1)}H${X(p.x + p.w)}`, { strokeWidth: 2.4 }),
-          <path key={k + 'p'} className="fl dt" d={Array.from({ length: Math.floor(p.w / 1.2) + 1 }, (_, j) => `M${X(p.x + Math.min(j * 1.2, p.w))} ${Y(p.y + 1)}V${Y(p.y)}`).join('')} stroke="#10312b" />);
+        edge.push(<path key={k} className="fl" d={d} fill="#cfd5ca" opacity={0.4} />, ln(`M${X(p.x)} ${Y(p.y + 1)}H${X(p.x + p.w)}`, { strokeWidth: 2.4 }),
+          <path key={k + 'p'} className="fl dt" d={Array.from({ length: Math.floor(p.w / 1.2) + 1 }, (_, j) => `M${X(p.x + Math.min(j * 1.2, p.w))} ${Y(p.y + 1)}V${Y(p.y)}`).join('')} stroke="#15291c" />);
         break;
       }
       case 'pergola': {
         const posts = [p.x, p.x + p.w];
         edge.push(...posts.map((x, j) => ln(box(X(x - 0.08), Y(p.y), 0.16 * S, (p.y - 7.35) * S), { '--k': j } as CSSProperties)),
           ln(box(X(p.x - 0.3), Y(p.y + 0.22), (p.w + 0.6) * S, 0.22 * S)),
-          <path key={k + 's'} className="fl" d={Array.from({ length: Math.floor((p.w + 0.6) / 0.4) }, (_, j) => box(X(p.x - 0.2 + j * 0.4), Y(p.y + 0.38), 0.12 * S, 0.16 * S)).join('')} fill="#ff5b1f" stroke="#c9420f" strokeWidth={0.6} />);
+          <path key={k + 's'} className="fl" d={Array.from({ length: Math.floor((p.w + 0.6) / 0.4) }, (_, j) => box(X(p.x - 0.2 + j * 0.4), Y(p.y + 0.38), 0.12 * S, 0.16 * S)).join('')} fill="#c4904f" stroke="#8a5e28" strokeWidth={0.6} />);
         break;
       }
       case 'pitch': {
         const at = (x: number) => p.yl + ((p.yr - p.yl) * (x - p.x)) / p.w;
         const gable = `M${X(0)} ${Y(7.05)}H${X(v.width)}V${Y(at(v.width))}L${X(0)} ${Y(at(0))}Z`;
         clip.push(<path key={k + 'c'} d={gable} />);
-        surface.push(<path key={k + 'g'} className="fl" d={gable} fill="#ffffff" />, ln(gable));
+        surface.push(<path key={k + 'g'} className="fl" d={gable} fill="#fffffd" />, ln(gable));
         const d = `M${X(p.x)} ${Y(p.yl)}L${X(p.x + p.w)} ${Y(p.yr)}L${X(p.x + p.w)} ${Y(p.yr + 0.38)}L${X(p.x)} ${Y(p.yl + 0.38)}Z`;
-        edge.push(<path key={k} className="fl" d={d} fill="#d0582a" />, ln(d),
-          <path key={k + 't'} className="fl dt" stroke="#10312b" d={Array.from({ length: Math.floor(p.w / 0.32) }, (_, j) => { const x = p.x + 0.16 + j * 0.32; return `M${X(x)} ${Y(at(x) + 0.38)}v${0.38 * S}`; }).join('')} />);
+        edge.push(<path key={k} className="fl" d={d} fill="#9c5a3c" />, ln(d),
+          <path key={k + 't'} className="fl dt" stroke="#15291c" d={Array.from({ length: Math.floor(p.w / 0.32) }, (_, j) => { const x = p.x + 0.16 + j * 0.32; return `M${X(x)} ${Y(at(x) + 0.38)}v${0.38 * S}`; }).join('')} />);
         cast([[p.x, p.yl], [p.x + p.w, p.yr]], 0.8, k);
         break;
       }
@@ -173,45 +173,45 @@ export default function Elevation({ v, live = false, compact = false }: { v: Vil
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`South elevation of Villa ${v.code}, ${v.name}`}>
         <defs>
           <pattern id={`stone${uid}`} width="44" height="18" patternUnits="userSpaceOnUse">
-            <rect width="44" height="18" fill="#cdd9d2" />
-            <path d="M0 0.5H44M0 9.5H44M14 0V9M36 0V9M6 9V18M27 9V18" stroke="#a9b8b0" strokeWidth="1" />
+            <rect width="44" height="18" fill="#dde5d9" />
+            <path d="M0 0.5H44M0 9.5H44M14 0V9M36 0V9M6 9V18M27 9V18" stroke="#b0b8ac" strokeWidth="1" />
           </pattern>
-          <pattern id={`earth${uid}`} width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="#c4d3cb" strokeWidth="1" /></pattern>
+          <pattern id={`earth${uid}`} width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V10" stroke="#c9d0c4" strokeWidth="1" /></pattern>
           <clipPath id={`walls${uid}`}>{clip}</clipPath>
           <filter id={`blur${uid}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" /></filter>
         </defs>
-        {live && <rect className="sky" x={X(-ml + 2.3)} y="0" width={W - X(-ml + 2.3)} height={G} fill={sky} />}
-        {live && sun.alt > 0 && <circle cx={sx} cy={sy} r={13} fill="#ffd166" opacity={clamp(sun.alt / 6)} />}
+        {live && <rect className="sky" x="0" y="0" width={W} height={G} fill={sky} />}
+        {live && sun.alt > 0 && <circle cx={sx} cy={sy} r={13} fill="#f0b85a" opacity={clamp(sun.alt / 6)} />}
         <rect x="0" y={G} width={W} height={below * S} fill={`url(#earth${uid})`} opacity={0.7} />
-        {tree(-2.3, compact ? 1.8 : 2.3, compact ? 3.2 : 3.8, '#8fbe5c', 'neem')}
+        {tree(-2.3, compact ? 1.8 : 2.3, compact ? 3.2 : 3.8, '#93a36b', 'neem')}
         {surface}
-        <g className="shadow" clipPath={`url(#walls${uid})`} fill="#10312b" opacity={0.2}>{shadow}</g>
-        <path className="fl" d={box(X(-0.15), Y(P), (v.width + 0.3) * S, P * S)} fill="#a9b8b0" />
+        <g className="shadow" clipPath={`url(#walls${uid})`} fill="#15291c" opacity={0.2}>{shadow}</g>
+        <path className="fl" d={box(X(-0.15), Y(P), (v.width + 0.3) * S, P * S)} fill="#b0b8ac" />
         {ln(box(X(-0.15), Y(P), (v.width + 0.3) * S, P * S))}
         {edge}
-        {tree(v.width + 1.5, compact ? 1.1 : 1.35, compact ? 2.1 : 2.5, '#a9cf73', 'champa')}
+        {tree(v.width + 1.5, compact ? 1.1 : 1.35, compact ? 2.1 : 2.5, '#aab57c', 'champa')}
         {ln(`M0 ${G}H${W}`, { strokeWidth: 2 })}
-        {live && sun.dark > 0 && <rect x={X(-ml + 2.3)} y="0" width={W} height={G} fill="#06170f" opacity={sun.dark * 0.42} pointerEvents="none" />}
+        {live && sun.dark > 0 && <rect x="0" y="0" width={W} height={G} fill="#071a0e" opacity={sun.dark * 0.42} pointerEvents="none" />}
         {live && sun.dark > 0 && (
           <g opacity={sun.dark}>
-            <g fill="#ffc23d" filter={`url(#blur${uid})`} opacity={0.7}>{glow}</g>
-            <g fill="#ffe08f">{glow}</g>
+            <g fill="#f0b85a" filter={`url(#blur${uid})`} opacity={0.7}>{glow}</g>
+            <g fill="#f7dca6">{glow}</g>
           </g>
         )}
         {!compact && (
           <g className="fl labels">
             {levels.map(([y, label]) => (
               <g key={label}>
-                <path d={`M${X(-ml + 0.3)} ${Y(y)}H${X(-0.4)}`} stroke="#10312b" strokeDasharray="4 4" strokeWidth={0.8} />
-                <path d={`M${X(-ml + 0.5)} ${Y(y)}l-6 -9h12Z`} fill="#10312b" />
-                <rect x={X(-ml + 0.75)} y={Y(y) - 21} width={78} height={15} fill="#ffffff" />
+                <path d={`M${X(-ml + 0.3)} ${Y(y)}H${X(-0.4)}`} stroke="#15291c" strokeDasharray="4 4" strokeWidth={0.8} />
+                <path d={`M${X(-ml + 0.5)} ${Y(y)}l-6 -9h12Z`} fill="#15291c" />
+                <rect x={X(-ml + 0.75)} y={Y(y) - 21} width={78} height={15} fill="#fffffd" />
                 <text x={X(-ml + 0.85)} y={Y(y) - 9}>{label}</text>
               </g>
             ))}
-            <path d={`M${X(0)} ${G + 22}H${X(v.width)}M${X(0)} ${G + 14}v16M${X(v.width)} ${G + 14}v16`} stroke="#10312b" strokeWidth={0.9} />
-            <rect x={X(v.width / 2) - 34} y={G + 14} width={68} height={16} fill="#ffffff" />
+            <path d={`M${X(0)} ${G + 22}H${X(v.width)}M${X(0)} ${G + 14}v16M${X(v.width)} ${G + 14}v16`} stroke="#15291c" strokeWidth={0.9} />
+            <rect x={X(v.width / 2) - 34} y={G + 14} width={68} height={16} fill="#fffffd" />
             <text x={X(v.width / 2)} y={G + 26} textAnchor="middle">{v.width.toFixed(2)} m</text>
-            <g transform={`translate(${X(v.width + 0.6)} ${Y(0)})`} fill="#10312b" opacity={0.8}>
+            <g transform={`translate(${X(v.width + 0.6)} ${Y(0)})`} fill="#15291c" opacity={0.8}>
               <circle cx="0" cy="-62" r="5.5" />
               <path d="M-6.5 -54.5h13l1.5 24h-3.5l-2 30.5h-3l-0.8-26-0.7 26h-3l-2-30.5h-3.5z" />
             </g>

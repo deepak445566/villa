@@ -38,7 +38,7 @@ export default function SitePlan() {
         <div className="sitemap">
         <svg viewBox="0 0 1000 540" role="group" aria-label="Site plan with 32 plots">
           <defs>
-            <pattern id="grass" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M2 10l2-4 2 4M8 5l1.5-3 1.5 3" stroke="#9aa680" fill="none" strokeWidth="0.8" /></pattern>
+            <pattern id="grass" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M2 10l2-4 2 4M8 5l1.5-3 1.5 3" stroke="#a3ab8a" fill="none" strokeWidth="0.8" /></pattern>
           </defs>
           <rect x="20" y="20" width="960" height="480" className="boundary" />
           <rect x="40" y="130" width="920" height="40" className="road" />
