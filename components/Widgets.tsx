@@ -6,7 +6,7 @@ import { inr, short } from '@/lib/format';
 import PropertyArt from './PropertyArt';
 import { useInView } from './useInView';
 
-/** Six steps on one ruled line; the green rule draws in step by step. */
+/** Six steps on one ruled line; the blue rule draws in step by step. */
 export function Steps() {
   const [ref, seen] = useInView<HTMLOListElement>('0px 0px -20% 0px');
   return (
@@ -71,7 +71,7 @@ export function Worth() {
           <p className="text-[14px] text-mute">Likely selling price</p>
           <p className="mt-1 font-display text-[clamp(30px,3.3vw,44px)] leading-tight font-[650] tracking-[-0.035em] text-paper max-sm:text-[clamp(22px,6.6vw,30px)]">{short(low)} – {short(high)}</p>
           <div className="relative mt-5 h-[3px] bg-white/20" aria-hidden="true">
-            <i className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-ink bg-leaf transition-[left] duration-500" style={{ left: `${pos}%` }} />
+            <i className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-ink bg-brand transition-[left] duration-500" style={{ left: `${pos}%` }} />
           </div>
           <p className="mt-3 flex justify-between text-[13px] text-mute"><span>Lowest-priced area we cover</span><span>Highest</span></p>
         </div>
@@ -116,9 +116,9 @@ export function Emi() {
       <div className="self-start rounded-[var(--r)] bg-paper p-6 text-ink md:p-10">
         <p className="text-[15px] font-semibold text-quiet">Your monthly EMI</p>
         <p className="mt-1 font-display text-[clamp(44px,5.4vw,72px)] leading-none font-[650] tracking-[-0.045em] text-ink">{inr(emi)}</p>
-        <div className="mt-7 flex h-2 overflow-hidden rounded-[2px] bg-saffron" aria-hidden="true"><i className="block h-full bg-moss transition-[width] duration-300" style={{ width: `${(loan / (loan + interest)) * 100}%` }} /></div>
+        <div className="mt-7 flex h-2 overflow-hidden rounded-[2px] bg-saffron" aria-hidden="true"><i className="block h-full bg-sea transition-[width] duration-300" style={{ width: `${(loan / (loan + interest)) * 100}%` }} /></div>
         <dl className="mt-6 text-[15px]">
-          {[['Loan amount', loan, 'bg-moss'], ['Total interest', interest, 'bg-saffron'], ['Total paid to the bank', loan + interest, '']].map(([k, v, c]) => (
+          {[['Loan amount', loan, 'bg-sea'], ['Total interest', interest, 'bg-saffron'], ['Total paid to the bank', loan + interest, '']].map(([k, v, c]) => (
             <div key={k as string} className="flex justify-between border-t border-line py-3.5"><dt className="flex items-center gap-2.5 text-quiet">{c && <b className={`h-2.5 w-2.5 rounded-[2px] ${c}`} />}{k}</dt><dd className="font-semibold tabular-nums">{inr(v as number)}</dd></div>
           ))}
         </dl>

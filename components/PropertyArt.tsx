@@ -4,12 +4,12 @@ import type { PType } from '@/lib/listings';
 type Tone = [top: string, front: string, side: string];
 type Solid = { at: [x0: number, x1: number, y0: number, y1: number, z0: number, z1: number]; tone: Tone };
 
-const WHITE: Tone = ['#ffffff', '#b2bcae', '#dde3d8'];
-const STONE: Tone = ['#f1f3ee', '#a0ab9c', '#ccd4c6'];
-const GLASS: Tone = ['#d6ecea', '#2c5f58', '#77a9a3'];
+const WHITE: Tone = ['#ffffff', '#a7bccd', '#d5e2ec'];
+const STONE: Tone = ['#eef3f7', '#97abbd', '#c7d5e1'];
+const GLASS: Tone = ['#d3e6fb', '#24578f', '#6b9fd8'];
 const WOOD: Tone = ['#ecd2a8', '#8d6232', '#c2945c'];
-const TINT: Tone = ['#cbe5e0', '#26564e', '#679c94'];
-const DARK: Tone = ['#44594a', '#15291c', '#263f2e'];
+const TINT: Tone = ['#c4dcf6', '#1f4c7d', '#5b8fc9'];
+const DARK: Tone = ['#41586f', '#10233a', '#223f5e'];
 const LEAF: Tone = ['#c3cc9f', '#6e7c4f', '#97a46f'];
 
 const s = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, tone: Tone): Solid => ({ at: [x0, x1, y0, y1, z0, z1], tone });
@@ -82,15 +82,15 @@ function Solids({ list }: { list: Solid[] }) {
   );
 }
 
-function Ground({ ox, oy, kind, color = '#e1eadb' }: { ox: number; oy: number; kind: PType; color?: string }) {
+function Ground({ ox, oy, kind, color = '#dde8f4' }: { ox: number; oy: number; kind: PType; color?: string }) {
   return (
     <g>
       <path d={flat(0, ox, ox + 14, oy, oy + 14)} fill={color} />
       {kind === 'plot' && (
-        <g fill="none" stroke="#a9b8a4" strokeWidth="1.4" strokeDasharray="6 5">
+        <g fill="none" stroke="#9fb6c8" strokeWidth="1.4" strokeDasharray="6 5">
           <path d={line([ox + 7, oy + 0.6, 0], [ox + 7, oy + 13.4, 0])} />
           <path d={line([ox + 0.6, oy + 7, 0], [ox + 13.4, oy + 7, 0])} />
-          <path d={flat(0, ox + 7.5, ox + 13.3, oy + 7.5, oy + 13.3)} fill="rgb(34 164 71 / 0.28)" stroke="#0a7a2d" strokeDasharray="0" />
+          <path d={flat(0, ox + 7.5, ox + 13.3, oy + 7.5, oy + 13.3)} fill="rgb(47 139 230 / 0.28)" stroke="#1a62c4" strokeDasharray="0" />
         </g>
       )}
     </g>

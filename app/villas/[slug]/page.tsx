@@ -80,7 +80,7 @@ export default async function VillaPage({ params }: { params: Promise<{ slug: st
         <div className="grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
           {specs.map(([group, rows]) => (
             <div key={group} className="border-t border-white/15 py-7">
-              <h3 className="text-leaf">{group}</h3>
+              <h3 className="text-brand">{group}</h3>
               <dl className="mt-3 grid gap-2.5">{rows.map(([k, val]) => <div key={k}><dt className="text-[14px] text-mute">{k}</dt><dd>{val}</dd></div>)}</dl>
             </div>
           ))}
