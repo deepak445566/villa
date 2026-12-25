@@ -11,12 +11,12 @@ export const site = {
 };
 
 export const nav: [string, string][] = [
-  ['Buy', '/#properties'],
-  ['Rent', '/#properties'],
+  ['Properties', '/#properties'],
   ['Villa designs', '/#villas'],
-  ['Plots', '/#site-plan'],
+  ['Plots', '/#plots'],
   ['Services', '/#services'],
-  ['How it works', '/#how-it-works'],
+  ['EMI', '/#emi'],
+  ['Contact', '/#contact'],
 ];
 
 export const tel = `tel:${site.phone.replace(/\s/g, '')}`;

@@ -1,74 +1,121 @@
 'use client';
-import { useState, type CSSProperties } from 'react';
-import { listings, typeNames, type Listing, type PType } from '@/lib/listings';
-import { short } from '@/lib/format';
-import Icon from './Icons';
-import PropertyArt from './PropertyArt';
+import { useEffect, useRef, useState } from 'react';
+import { listings, localities, typeNames, type Deal, type Listing, type PType } from '@/lib/listings';
+import { inr, short } from '@/lib/format';
+import { enquire, setEmiPrice } from '@/lib/events';
+import Art from './Art';
 
-type Filters = { deal: 'buy' | 'rent'; type: PType | 'all'; area: string };
+const one: Record<PType, string> = { apartment: 'flat', villa: 'villa', plot: 'plot', office: 'office', shop: 'shop' };
+const sizeText = (l: Listing) => `${l.size.toLocaleString('en-IN')} ${l.type === 'plot' ? 'sq yd' : 'sq ft'}`;
+const metaText = (l: Listing) => [l.area, sizeText(l), l.beds && `${l.beds} bed`, l.baths && `${l.baths} bath`].filter(Boolean).join(' · ');
+const Price = ({ l }: { l: Listing }) => (l.deal === 'rent' ? <>{inr(l.price)} <small>a month</small></> : <>{short(l.price)}</>);
 
-export function enquire(detail: { about: string }) {
-  window.dispatchEvent(new CustomEvent('enquire', { detail }));
-  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-}
-
-function Card({ p, i }: { p: Listing; i: number }) {
-  const rent = p.deal === 'rent';
-  return (
-    <article className="card" style={{ '--i': i, animationDelay: `${i * 60}ms` } as CSSProperties}>
-      <div className="pic">
-        {p.photo ? <img src={p.photo} alt={p.title} className="h-full w-full object-cover" /> : <PropertyArt kind={p.type} seed={p.seed} label={`Drawing of ${p.title}`} />}
-        <span className="tag deal">{rent ? 'For rent' : 'For sale'}</span>
-        <span className="tag state">{p.status}</span>
-      </div>
-      <div className="body">
-        <p className="meta">{typeNames[p.type].replace(/s$/, '')} · {p.area}</p>
-        <h3>{p.title}</h3>
-        <ul className="specs">
-          {p.beds && <li><Icon name="bed" size={18} weight={3.5} />{p.beds} bed</li>}
-          {p.baths && <li><Icon name="bath" size={18} weight={3.5} />{p.baths} bath</li>}
-          <li><Icon name="area" size={17} weight={3.5} />{p.size.toLocaleString('en-IN')} {p.type === 'plot' ? 'sq yd' : 'sq ft'}</li>
-        </ul>
-        <div className="row">
-          <p className="price">{short(p.price)}{rent && <small>/ month</small>}</p>
-          <button onClick={() => enquire({ about: `${p.id}: ${p.title}` })} className="ask">Enquire</button>
-        </div>
-      </div>
-    </article>
-  );
-}
-
+/** Type tiles that filter the listings, then buy or rent, area and sort, then the cards. */
 export default function Listings() {
-  const [f, setF] = useState<Filters>({ deal: 'buy', type: 'all', area: '' });
-  const [more, setMore] = useState(false);
-  const shown = listings.filter((p) => p.deal === f.deal && (f.type === 'all' || p.type === f.type) && (!f.area || p.area === f.area));
-  const list = more ? shown : shown.slice(0, 6);
-  const types: (PType | 'all')[] = ['all', 'apartment', 'villa', 'plot', 'office', 'shop'];
+  const [deal, setDeal] = useState<Deal>('buy');
+  const [type, setType] = useState<PType | 'all'>('all');
+  const [area, setArea] = useState('');
+  const [sort, setSort] = useState('new');
+  const [open, setOpen] = useState<Listing | null>(null);
+  const dlg = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const on = (e: Event) => { setArea((e as CustomEvent<string>).detail); setType('all'); };
+    window.addEventListener('pick-area', on);
+    return () => window.removeEventListener('pick-area', on);
+  }, []);
+  useEffect(() => { if (open) dlg.current?.showModal(); }, [open]);
+
+  const inDeal = listings.filter((l) => l.deal === deal);
+  const list = inDeal
+    .filter((l) => (type === 'all' || l.type === type) && (!area || l.area === area))
+    .sort((a, b) => (sort === 'lo' ? a.price - b.price : sort === 'hi' ? b.price - a.price : b.id.localeCompare(a.id)));
+  const noun = type === 'all' ? (list.length === 1 ? 'property' : 'properties') : list.length === 1 ? one[type] : typeNames[type].toLowerCase();
+  const switchDeal = (d: Deal) => {
+    setDeal(d);
+    if (type !== 'all' && !listings.some((l) => l.deal === d && l.type === type)) setType('all');
+  };
+  const close = () => dlg.current?.close();
 
   return (
-    <div>
-      <div className="filters">
-        <div className="seg" aria-label="Buy or rent">
-          {(['buy', 'rent'] as const).map((d) => <button key={d} aria-pressed={f.deal === d} onClick={() => setF({ ...f, deal: d })}>{d === 'buy' ? 'Buy' : 'Rent'}</button>)}
-        </div>
-        <div className="chips" aria-label="Property type">
-          {types.map((t) => <button key={t} aria-pressed={f.type === t} onClick={() => setF({ ...f, type: t })}>{t === 'all' ? 'All types' : typeNames[t]}</button>)}
-        </div>
-        {f.area && <button onClick={() => setF({ ...f, area: '' })} className="ask" aria-label={`Clear area ${f.area}`}>{f.area} · clear</button>}
-        <p className="count">{shown.length} {shown.length === 1 ? 'property' : 'properties'}</p>
+    <>
+      <div className="types" role="group" aria-label="Property type">
+        <button type="button" className="type all" aria-pressed={type === 'all'} onClick={() => setType('all')}>
+          <span className="face">{inDeal.length}</span>
+          <span className="tx"><b>All types</b><span>{deal === 'buy' ? 'to buy' : 'to rent'}</span></span>
+        </button>
+        {(Object.keys(typeNames) as PType[]).map((k) => {
+          const n = inDeal.filter((l) => l.type === k).length;
+          return (
+            <button key={k} type="button" className="type" aria-pressed={type === k} disabled={!n} onClick={() => setType(k)}>
+              <Art kind={k} seed={3} v="A" />
+              <span className="tx"><b>{typeNames[k]}</b><span>{n ? `${n} ${n === 1 ? 'listing' : 'listings'}` : `None to ${deal}`}</span></span>
+            </button>
+          );
+        })}
       </div>
-      {list.length ? (
-        <div key={`${f.deal}${f.type}${f.area}`} className="cards">
-          {list.map((p, i) => <Card key={p.id} p={p} i={i} />)}
+
+      <div className="fbar">
+        <div className="seg" role="group" aria-label="Buy or rent">
+          {(['buy', 'rent'] as const).map((d) => <button key={d} type="button" aria-pressed={deal === d} onClick={() => switchDeal(d)}>{d === 'buy' ? 'Buy' : 'Rent'}</button>)}
         </div>
-      ) : (
-        <div className="empty">
-          <h3>Nothing listed here right now</h3>
-          <p className="mt-2">New homes come in every week. Tell us what you want and we will call you first.</p>
-          <button className="button dark mt-6" onClick={() => enquire({ about: `${f.deal} · ${f.type} · ${f.area || 'any area'}` })}>Tell us what you need</button>
+        <div className="fsel">
+          <label htmlFor="f-area">Area</label>
+          <select id="f-area" value={area} onChange={(e) => setArea(e.target.value)}>
+            <option value="">All areas</option>
+            {localities.map((a) => <option key={a}>{a}</option>)}
+          </select>
+          <label htmlFor="f-sort">Sort</label>
+          <select id="f-sort" value={sort} onChange={(e) => setSort(e.target.value)}>
+            <option value="new">Newest first</option>
+            <option value="lo">Price, low to high</option>
+            <option value="hi">Price, high to low</option>
+          </select>
         </div>
-      )}
-      {!more && shown.length > 6 && <div className="mt-10 text-center"><button onClick={() => setMore(true)} className="button plain">Show all {shown.length} properties</button></div>}
-    </div>
+      </div>
+
+      <p className="count" aria-live="polite">{list.length} {noun} {deal === 'buy' ? 'for sale' : 'to rent'}{area ? ` in ${area}` : ''}</p>
+      <div className="grid">
+        {list.length ? list.map((l) => (
+          <article key={l.id} className="card">
+            <Art kind={l.type} seed={l.seed} v={l.v} label={`Drawing of a ${one[l.type]}`} />
+            <span className={`tag${l.deal === 'rent' ? ' rent' : ''}`}>{l.deal === 'rent' ? 'For rent' : 'For sale'}</span>
+            <div className="cb">
+              <p className="price"><Price l={l} /></p>
+              <h3><button type="button" className="open" onClick={() => setOpen(l)}>{l.title}</button></h3>
+              <p className="meta">{metaText(l)}</p>
+              <p className="st"><span>{l.status}</span><span>Details →</span></p>
+            </div>
+          </article>
+        )) : (
+          <div className="empty">
+            <p>Nothing matches all of these right now.</p>
+            <button type="button" className="btn line" onClick={() => { setType('all'); setArea(''); }}>Show all {deal === 'buy' ? 'for sale' : 'to rent'}</button>
+          </div>
+        )}
+      </div>
+
+      <dialog ref={dlg} className="dlg" aria-labelledby="dlg-title" onClose={() => setOpen(null)} onClick={(e) => e.target === dlg.current && close()}>
+        {open && (
+          <div className="dg">
+            <Art kind={open.type} seed={open.seed} v={open.v} label={`Drawing of a ${one[open.type]}`} />
+            <div className="db">
+              <p className="price"><Price l={open} /></p>
+              <h2 id="dlg-title">{open.title}</h2>
+              <dl>
+                {([['Area', open.area], ['Size', sizeText(open)], open.beds && ['Bedrooms', open.beds], open.baths && ['Bathrooms', open.baths], ['Status', open.status], ['Listing', open.id]].filter(Boolean) as [string, string | number][]).map(([k, v]) => (
+                  <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+                ))}
+              </dl>
+              <div className="acts">
+                <button type="button" className="btn" onClick={() => { close(); enquire(`I would like to visit ${open.id}: ${open.title}, ${open.area}.`); }}>Book a visit</button>
+                {open.deal === 'buy' && <button type="button" className="btn line" onClick={() => { close(); setEmiPrice(Math.min(60000000, Math.max(2000000, open.price))); }}>See the EMI</button>}
+              </div>
+            </div>
+          </div>
+        )}
+        <button type="button" className="x" aria-label="Close" onClick={close}><span /><span /></button>
+      </dialog>
+    </>
   );
 }
