@@ -40,8 +40,8 @@ export function Arrow() {
   return <svg className="go" width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1.500 9h22M16.500 2l7 7-7 7" /></svg>;
 }
 
-/** The brand mark, taken from aayushmanbhava.com (transparent PNG, tagline removed). */
+/** The brand mark: only the round emblem from aayushmanbhava.com (transparent PNG), no wordmark or tagline. */
 export function Logo() {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img className="logo" src="/brand/logo.png" alt="Green & Green" width={381} height={96} />;
+  return <img className="logo" src="/brand/emblem.png" alt="Green & Green" width={107} height={96} />;
 }
