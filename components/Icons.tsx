@@ -1,4 +1,5 @@
 import type { SVGProps } from 'react';
+import { site } from '@/lib/site';
 
 // Line icons on a 60 by 60 grid.
 const shapes = {
@@ -43,5 +44,10 @@ export function Arrow() {
 /** The brand mark: only the round emblem from aayushmanbhava.com (transparent PNG), no wordmark or tagline. */
 export function Logo() {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img className="logo" src="/brand/emblem.png" alt="Green & Green" width={107} height={96} />;
+  return <img className="logo" src="/brand/emblem.png" alt="" width={107} height={96} />;
+}
+
+/** The company name set beside the emblem: short name on top, "Private Limited" under it. */
+export function BrandName() {
+  return <span className="bname"><b>{site.short}</b><small>Private Limited</small></span>;
 }

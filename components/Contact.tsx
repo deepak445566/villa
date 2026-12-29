@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { site } from '@/lib/site';
 
 type State = { kind: 'idle' } | { kind: 'sending' } | { kind: 'done'; name: string; phone: string } | { kind: 'error'; msg: string };
 const wants = ['Buy', 'Rent', 'Sell', 'Build a villa'];
@@ -36,7 +37,7 @@ export default function ContactForm({ about = '' }: { about?: string }) {
     return (
       <div className="formcard done" role="status">
         <h3>Request sent</h3>
-        <p>Thank you, {state.name.split(' ')[0]}. We will call you on {state.phone} within one working day.</p>
+        <p>Thank you, {state.name.split(' ')[0]}. Someone from {site.short} will call you on {state.phone} within one working day.</p>
         <button type="button" className="btn line wide" onClick={() => { setState({ kind: 'idle' }); setTimeout(() => nameBox.current?.focus()); }}>Send another request</button>
       </div>
     );

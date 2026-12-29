@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { site } from '@/lib/site';
 
 /** A home tour plays full screen on loop; the words and two buttons sit over it. */
 export default function Hero() {
@@ -21,7 +22,7 @@ export default function Hero() {
       </video>
       <div className="hin">
         <h1>Flats, villas, plots and offices, checked before you visit.</h1>
-        <p>Our team walks every property and reads its title papers first. Buy, rent, sell or build a villa with one firm.</p>
+        <p>Our team walks every property and reads its title papers first. Buy, rent, sell or build a villa with {site.short}.</p>
         <div className="acts">
           <a className="btn" href="#properties">See properties</a>
           <a className="btn ghost" href="#contact">Book a site visit</a>

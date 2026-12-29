@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { nav, site } from '@/lib/site';
-import { Logo } from './Icons';
+import { BrandName, Logo } from './Icons';
 
 /** A white bar floating over the opening video; once the video has scrolled away it becomes a full-width bar.
  *  Pages without the video start with the full bar. */
@@ -35,7 +35,7 @@ export default function Header() {
   return (
     <header className="top" ref={bar} data-full={full || undefined}>
       <div className="bar">
-        <Link href="/" className="brand" aria-label={`${site.name}, home`} onClick={close}><Logo /></Link>
+        <Link href="/" className="brand" aria-label={`${site.name}, home`} onClick={close}><Logo /><BrandName /></Link>
         <nav className="links" aria-label="Main">
           {nav.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
         </nav>

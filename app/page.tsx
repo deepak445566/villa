@@ -115,6 +115,7 @@ export default function Home() {
               <p>The right person calls you back, usually the same day.</p>
             </div>
             <dl className="info">
+              <div><dt>Company</dt><dd>{site.name}</dd></div>
               <div><dt>Phone</dt><dd><a href={tel}>{site.phone}</a></dd></div>
               <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
               <div><dt>Office</dt><dd>{site.office}</dd></div>

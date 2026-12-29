@@ -4,13 +4,15 @@ import type { ReactNode } from 'react';
 import { preload } from 'react-dom';
 import './globals.css';
 import Header from '@/components/Header';
-import { Logo } from '@/components/Icons';
+import { BrandName, Logo } from '@/components/Icons';
 import { nav, site } from '@/lib/site';
 import { villas } from '@/lib/villas';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name}: homes, plots and offices`, template: `%s | ${site.name}` },
+  title: { default: `${site.short}: homes, plots and offices`, template: `%s | ${site.short}` },
+  applicationName: site.short,
+  openGraph: { siteName: site.name, type: 'website', locale: 'en_IN' },
   description: 'Flats, villas, plots, offices and shops to buy or rent, with every title checked. We also design and build villas on your plot.',
 };
 
@@ -27,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <footer className="foot">
           <div className="wrap">
             <div className="ftop">
-              <Link className="plate" href="/" aria-label={`${site.name}, home`}><Logo /></Link>
+              <Link className="fbrand" href="/" aria-label={`${site.name}, home`}><span className="plate"><Logo /></span><BrandName /></Link>
               <nav aria-label="Footer">
                 {nav.map(([label, href]) => <Link key={label} href={href}>{label}</Link>)}
               </nav>
